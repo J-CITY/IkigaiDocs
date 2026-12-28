@@ -1,0 +1,37 @@
+# MkDocs output
+/build/
+/site/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Local wiki indexes and experiment records
+/wiki/.wiki-cache/*
+!/wiki/.wiki-cache/.gitignore
+/wiki/.evolution/*
+!/wiki/.evolution/README.md
+/wiki/graph/graph.sqlite*
+/wiki/graph/graph.graphml
+
+# PyVis runtime assets copied from templates/lib
+/lib/bindings/utils.js
+/lib/tom-select/tom-select.complete.min.js
+/lib/tom-select/tom-select.css
+/lib/vis-9.1.2/vis-network.css
+/lib/vis-9.1.2/vis-network.min.js
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db

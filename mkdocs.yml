@@ -1,0 +1,210 @@
+site_name: IkigaiEngine Handbook
+site_description: Документация движка IkigaiEngine и курс Engine Internals & Computer Graphics
+docs_dir: handbook
+site_dir: build/handbook-site
+strict: false
+
+theme:
+  name: material
+  language: ru
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Тёмная тема
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Светлая тема
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+nav:
+  - Главная: index.md
+  - План: plan.md
+  - Архитектура:
+      - "План доработок по аудиту движка": architecture/audit-remediation-plan.md
+      - "Аудит IkigaiEngine": architecture/engine-audit-2026-11-10.md
+      - "Карта архитектуры": architecture/map.md
+  - Engine Documentation:
+      - engine/index.md
+      - "Сборка и первый запуск": engine/getting-started.md
+      - Ядро выполнения:
+          - "Жизненный цикл приложения и main loop": engine/core/app-lifecycle.md
+          - "ECS - World, хранилище компонентов и планировщик систем": engine/core/ecs.md
+          - "Object, компоненты и ComponentCatalog": engine/core/objects-components.md
+          - "Сцены, SceneManager и асинхронная загрузка": engine/core/scenes.md
+          - "Корутины и Scheduler": engine/core/coroutines.md
+          - "Задачи и пул потоков (TaskSystem)": engine/core/tasks.md
+          - "Окно, ввод и InputActions": engine/core/input.md
+          - "OpenXR на Meta Quest": engine/core/openxr.md
+      - Фундамент:
+          - "Рефлексия и кодогенерация": engine/foundation/reflection.md
+          - "Сериализация и загрузка JSON": engine/foundation/serialization.md
+          - "Математическая библиотека": engine/foundation/math.md
+          - "Контейнеры, идентификаторы и аллокаторы": engine/foundation/containers-memory.md
+          - "Выражения и переменные": engine/foundation/expressions-variables.md
+          - "Пространственные индексы и BVH": engine/foundation/spatial.md
+          - "Профилирование, логирование и время": engine/foundation/profiling.md
+      - Ресурсы и контент:
+          - "Виртуальная файловая система (VFS), пользовательское хранилище и профили": engine/resources/vfs.md
+          - "Менеджеры ресурсов (ResourceManager), кэш, асинхронные запросы и hot reload": engine/resources/resource-managers.md
+          - "Доставка контента - релизы, ContentService и DownloadManager": engine/resources/content-delivery.md
+          - "Конвейер ассетов - источники, паки, кукеры и форматы": engine/resources/asset-pipeline.md
+          - "Конвейер шейдеров - GLSL, SPIR-V, кэш и кросс-компиляция": engine/resources/shader-pipeline.md
+          - "Проверка ресурсов, импорт PNG и сборка поставки": engine/resources/asset-validation.md
+      - Рендер:
+          - "Архитектура рендера - от сцены до драйвера": engine/rendering/architecture.md
+          - "RHI - DriverInterface и выбор бэкенда": engine/rendering/rhi.md
+          - "Бэкенд OpenGL / GLES": engine/rendering/backend-opengl.md
+          - "Бэкенд Vulkan (DriverVk)": engine/rendering/backend-vulkan.md
+          - "Бэкенд DirectX 12 (DriverDx12)": engine/rendering/backend-dx12.md
+          - "Бэкенд Metal": engine/rendering/backend-metal.md
+          - "JSON-описание render pipeline": engine/rendering/pipeline-json.md
+          - "Render graph - компилятор зависимостей и aliasing": engine/rendering/render-graph.md
+          - "Материалы и шейдеры (.mat, .shader, layered PBR)": engine/rendering/materials.md
+          - "Культинг и GpuScene (frustum, BVH, HZB)": engine/rendering/culling.md
+          - "Освещение и тени (G-buffer, deferred, каскады, GTAO/SSR/SSGI)": engine/rendering/lighting-shadows-post.md
+          - "Постобработка (bloom, tonemap, TAA, FXAA, DoF, motion blur, fog)": engine/rendering/post-processing.md
+          - "Окружение - время суток, погода, атмосфера, облака, IBL": engine/rendering/environment.md
+          - "Поверхность мира - ландшафт, растительность, вода, ветер, мех": engine/rendering/environment-surface.md
+          - "Аппаратная трассировка лучей, RT-эффекты и DDGI": engine/rendering/gi-raytracing.md
+          - "Screen probes, программный SDF-трейс и surface cache": engine/rendering/gi-screen-probes-sdf.md
+          - "Virtual geometry (кластерный LOD) - обзор": engine/rendering/virtual-geometry.md
+          - "Virtual geometry - кук и формат .vmesh": engine/rendering/virtual-geometry-cook-format.md
+          - "Virtual geometry - GPU-отбор, иерархия, visibility buffer": engine/rendering/virtual-geometry-runtime.md
+          - "Virtual geometry - стриминг страниц": engine/rendering/virtual-geometry-streaming.md
+          - "Апскейлеры и frame generation": engine/rendering/upscaling-framegen.md
+          - "Векторная графика, SDF-текст и GUI": engine/rendering/vector-graphics-gui.md
+          - "Тайловые карты и игровой 2D-рендеринг": engine/rendering/tilemap.md
+      - Симуляция:
+          - "3D физика (PhysicWorld)": engine/simulation/physics3d.md
+          - "Коллизии - формы, narrow phase, hull и closed surface": engine/simulation/collision.md
+          - "2D физика (World2D)": engine/simulation/physics2d.md
+          - "Разрушение - дескриптор, фрактура, runtime и опоры": engine/simulation/destruction.md
+          - "Разрушение невыпуклых тел - cap, decomposition, CSG-вырез": engine/simulation/destruction-concave.md
+          - "Скелетная анимация и скиннинг": engine/simulation/animation.md
+          - "Граф состояний анимации": engine/simulation/animation-graph.md
+          - "Ragdoll": engine/simulation/ragdoll.md
+          - "Частицы (VFX)": engine/simulation/particles.md
+          - "Автомобиль и испытательный полигон": engine/simulation/vehicle.md
+      - Геймплей и инструменты:
+          - "AI - behavior tree, blackboard и навигация": engine/gameplay/ai.md
+          - "Скриптинг - Lua (sol2) и IkigaiScript": engine/gameplay/scripting.md
+          - "Аудио - AudioManagerAL на SoLoud": engine/gameplay/audio.md
+          - "Игровая сеть и транспорт": engine/gameplay/network.md
+          - "Редактор (ImGui) и JSON views": engine/gameplay/editor.md
+          - "Скриншоты - ScreenshotService": engine/gameplay/screenshots.md
+          - "Подключение к редактору через MCP": engine/gameplay/editor-mcp.md
+      - Справочник:
+          - "Справочник: флаги CLI, опции CMake и переменные окружения": engine/reference/cli-cmake-env.md
+          - "Реестр подозрительных мест": engine/reference/suspected-defects.md
+  - Практикум:
+      - examples/index.md
+      - "Внешняя игра на C++ с GameModule": examples/external-game.md
+  - Курс:
+      - course/index.md
+      - C0. Математика движка:
+          - "C0.1 Векторы, матрицы и конвенции хранения": course/c0-math/vectors-matrices.md
+          - "C0.2 Проекции и clip space": course/c0-math/projections.md
+          - "C0.3 Кватернионы и slerp": course/c0-math/quaternions.md
+          - "C0.4 Кривые Безье и easing": course/c0-math/curves.md
+      - C1. Архитектура движка:
+          - "C1.1 Игровой цикл и фиксированный шаг": course/c1-architecture/game-loop.md
+          - "C1.2 Хранение компонентов в ECS": course/c1-architecture/ecs-storage.md
+          - "C1.3 Планирование систем": course/c1-architecture/system-scheduling.md
+          - "C1.4 Пул потоков и work stealing": course/c1-architecture/work-stealing.md
+          - "C1.5 Корутины C++20 как планировщик кадра": course/c1-architecture/coroutines.md
+          - "C1.6 Рефлексия и кодогенерация": course/c1-architecture/reflection-codegen.md
+          - "C1.7 Аллокаторы": course/c1-architecture/allocators.md
+          - "C1.8 Управление ресурсами": course/c1-architecture/resource-management.md
+      - C2. GPU и графические API:
+          - "C2.1 Конвейер GPU и модель исполнения": course/c2-gpu/gpu-pipeline.md
+          - "C2.2 Кадры в полёте, fences и completion tokens": course/c2-gpu/frames-in-flight.md
+          - "C2.3 Барьеры и состояния ресурсов": course/c2-gpu/barriers.md
+          - "C2.4 Дескрипторы и bindless": course/c2-gpu/descriptors-bindless.md
+          - "C2.5 Один шейдер — четыре API": course/c2-gpu/spirv-cross-compilation.md
+          - "C2.6 Render graph": course/c2-gpu/render-graph.md
+      - C3. Real-time shading:
+          - "C3.1 PBR: Cook-Torrance, GGX, Smith, Schlick": course/c3-shading/pbr.md
+          - "C3.2 Deferred shading и G-buffer": course/c3-shading/deferred.md
+          - "C3.3 Shadow mapping": course/c3-shading/shadow-mapping.md
+          - "C3.4 SSAO, SSR, SSGI": course/c3-shading/ssao-ssr-ssgi.md
+          - "C3.5 IBL и split-sum": course/c3-shading/ibl-split-sum.md
+          - "C3.6 TAA, jitter и motion vectors": course/c3-shading/taa.md
+          - "C3.7 HDR, bloom, тонмаппинг и пост-эффекты": course/c3-shading/hdr-post.md
+          - "C3.8 Атмосферное рассеяние": course/c3-shading/atmosphere.md
+          - "C3.9 Объёмные облака": course/c3-shading/volumetric-clouds.md
+          - "C3.10 Кластерное освещение": course/c3-shading/clustered-lighting.md
+          - "C3.11 Автоэкспозиция и гистограмма яркости": course/c3-shading/auto-exposure.md
+      - C4. Ray tracing и GI:
+          - "C4.1 Acceleration structures и трассировка лучей": course/c4-rt-gi/acceleration-structures.md
+          - "C4.2 RT-эффекты и денойзинг": course/c4-rt-gi/rt-effects-denoise.md
+          - "C4.3 DDGI": course/c4-rt-gi/ddgi.md
+          - "C4.4 Screen-space probe GI": course/c4-rt-gi/screen-probes.md
+          - "C4.5 SDF tracing и surface cache": course/c4-rt-gi/sdf-tracing.md
+          - "C4.6 Path tracing": course/c4-rt-gi/path-tracing.md
+      - C5. GPU-driven и virtual geometry:
+          - "C5.1 Frustum culling и BVH": course/c5-virtual-geometry/frustum-bvh.md
+          - "C5.2 GPU culling и indirect draw": course/c5-virtual-geometry/gpu-culling-indirect.md
+          - "C5.3 HZB и двухфазный occlusion culling": course/c5-virtual-geometry/hzb-occlusion.md
+          - "C5.4 Построение cluster LOD DAG": course/c5-virtual-geometry/cluster-dag-build.md
+          - "C5.5 Экранная ошибка и монотонный разрез DAG": course/c5-virtual-geometry/screen-space-error.md
+          - "C5.6 Streaming страниц": course/c5-virtual-geometry/streaming.md
+          - "C5.7 Visibility buffer": course/c5-virtual-geometry/visibility-buffer.md
+          - "C5.8 Программная растеризация": course/c5-virtual-geometry/software-raster.md
+      - C6. Симуляция:
+          - "C6.1 Интеграторы и substepping": course/c6-simulation/integrators.md
+          - "C6.2 SAT, клиппинг и контактные многообразия": course/c6-simulation/sat-contacts.md
+          - "C6.3 Разрешение контактов": course/c6-simulation/contact-resolution.md
+          - "C6.4 Joints": course/c6-simulation/joints.md
+          - "C6.5 XPBD: ткань и мягкие тела": course/c6-simulation/xpbd.md
+          - "C6.6 PBF-жидкость": course/c6-simulation/pbf-fluids.md
+          - "C6.7 Разрушение": course/c6-simulation/fracture.md
+          - "C6.8 Скелетная анимация и skinning": course/c6-simulation/skinning.md
+          - "C6.9 Анимационные графы": course/c6-simulation/animation-graphs.md
+          - "C6.10 IK: FABRIK и look-at": course/c6-simulation/ik-fabrik.md
+          - "C6.11 Детерминированные частицы": course/c6-simulation/deterministic-particles.md
+          - "C6.12 Motion matching и поиск позы": course/c6-simulation/motion-matching.md
+          - "C6.13 Подвеска, сцепление и управление заносом": course/c6-simulation/vehicle.md
+      - C7. Геймплейные системы:
+          - "C7.1 Behavior trees: от FSM до event-driven BT": course/c7-gameplay/behavior-trees.md
+          - "C7.2 Input action mapping: действия, привязки, interactions": course/c7-gameplay/input-actions.md
+          - "C7.3 Встраивание скриптовых языков": course/c7-gameplay/script-embedding.md
+          - "C7.4 Команды редактора, история и MCP": course/c7-gameplay/editor-commands.md
+          - "C7.5 A* на навигационной поверхности и в объёме": course/c7-gameplay/navigation.md
+          - "C7.6 Кадр OpenXR, стереопроекция и multiview": course/c7-gameplay/xr-frame.md
