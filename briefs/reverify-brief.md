@@ -11,8 +11,8 @@ CMakePresets.json). Your job: bring your assigned pages back in line with the CU
 1. NEVER modify engine code, assets, CMake, or any file outside your assigned pages. No builds.
 2. Do not touch `docs/mkdocs.yml`, `docs/wiki/index.md`, `docs/wiki/log.md`, `docs/handbook/plan.md`,
    or `docs/handbook/architecture/*` (the user's own audit pages live there).
-3. At start run `git rev-parse --short HEAD`; stamp that hash in `verified_at:` of every page you finish,
-   and delete the `citations: needs-reverify` frontmatter line.
+3. At the start, run `git rev-parse --short HEAD` from the IkigaiEngine root. For each page you finish,
+   set `verified_at:` to that engine commit hash and delete the `citations: needs-reverify` frontmatter line.
 4. Code is the source of truth. For EVERY claim and citation on the page: open the current file, confirm
    the statement still holds, and fix path and line range. Cite as `` `src/full/path.cpp:L10-L42` `` from
    repo root (never short names). Assets: `assets/engine/...` or `assets_packs/<pack>/...`.

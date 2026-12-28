@@ -7,7 +7,7 @@ English technical terms.
 ## Hard rules
 1. NEVER modify engine code, assets or CMake. Write only your assigned lesson files. No builds.
 2. Do not edit `docs/mkdocs.yml`, `docs/wiki/index.md`, `docs/wiki/log.md`, `docs/handbook/plan.md`, `docs/handbook/architecture/*`.
-3. Run `git rev-parse --short HEAD` at start; put it in `verified_at:`.
+3. At the start, run `git rev-parse --short HEAD` from the IkigaiEngine root and put the engine commit hash in `verified_at:`.
 4. Engine claims must be verified in the CURRENT code. Cite `` `src/full/path.cpp:L10-L42` `` (full path from repo root;
    assets under `assets/...` or `assets_packs/<pack>/...`). Never invent functionality. The engine documentation pages
    (`docs/handbook/engine/**`) and wiki (`docs/wiki/**`) are verified starting points — read the relevant ones first,
